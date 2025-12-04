@@ -1,0 +1,79 @@
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+
+let tasks = [];
+
+
+app.post('/tasks', (req, res) => {
+  const task = { id: tasks.length + 1, title: req.body.title };
+  tasks.push(task);
+  res.json(task);
+});
+
+
+app.get('/tasks', (req, res) => {
+  res.json(tasks);
+});
+
+
+ app.put('/tasks/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  const task = tasks.find(t => t.id === id);
+  task.title = req.body.title;
+  res.json(task);   
+});
+
+
+app.delete('/tasks/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  tasks = tasks.filter(t => t.id !== id);
+  res.json({ message: 'Deleted' });
+});
+
+
+app.get('/tasks/:id', (req, res) => {
+  const id = parseInt(req.params.id);
+  tasks = tasks.find(t => t.id === id);
+  res.json(tasks);
+});
+
+
+
+app.listen(3000,()=>{
+    console.log('Hello Im Port 3000')
+});
+
+
+
+///////////Model Tasks///////////////
+const { default: mongoose } = require("mongoose")
+const Schema = mongoose.Schema
+
+const articleSchema = new Schema({
+    title:String,
+    
+})
+
+const Tasks =mongoose.model("Tasks",articleSchema)
+
+
+module.exports = Tasks
+
+//////////commonde//////////////
+npm init
+npm install express
+create index.js 
+node index.js
+npx nodemon index.js 
+__________________
+npm install ejs
+___________________
+npm install mongoose
+
+
+///////////// — Authentication & Authorization  JWT /////
+npm install bcryptjs jsonwebtoken express-validator
+
+
